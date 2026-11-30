@@ -3,129 +3,163 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f7f5ef">
-  <meta name="description" content="주문부터 조리 완료까지 함께 확인하는 교육용 카페 실습 키오스크">
-  <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="icon" href="/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/styles.css">
-  <title>마실 카페 · 실습 키오스크</title>
+  <meta name="theme-color" content="#ff654d">
+  <title>Easy Café · 실습 키오스크</title>
+  <style>
+    :root{color-scheme:light;--coral:#ff654d;--coral-dark:#ec503a;--coral-soft:#fff0ec;--ink:#292826;--muted:#85817d;--line:#ebe7e3;--paper:#fff;--ground:#f5f4f2;--shadow:0 8px 24px rgba(49,37,30,.07);font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
+    *{box-sizing:border-box}body{margin:0;min-width:320px;background:var(--ground);color:var(--ink)}button,input,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #ff654d55;outline-offset:2px}
+    .topbar{min-height:76px;padding:12px clamp(16px,3vw,38px);background:var(--coral);color:white;display:flex;align-items:center;justify-content:space-between;gap:18px;box-shadow:0 3px 12px #823a2b26}
+    .brand{display:flex;align-items:center;gap:12px;min-width:max-content}.brand-mark{width:42px;height:42px;display:grid;place-items:center;background:#ffffff33;border-radius:14px;font-size:23px}.brand-name{font-weight:850;font-size:20px;letter-spacing:-.04em;line-height:1.12}.brand-sub{display:block;margin-top:4px;font-size:11px;font-weight:600;opacity:.86}.main-tabs{display:flex;gap:6px;align-self:stretch;align-items:center}.main-tab{border:0;border-radius:12px;padding:11px 17px;background:transparent;color:#ffffffd9;font-size:14px;font-weight:750}.main-tab:hover{background:#ffffff1f;color:white}.main-tab.active{color:var(--coral-dark);background:white;box-shadow:0 3px 10px #842e201f}.top-actions{display:flex;align-items:center;gap:10px}.connection{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;white-space:nowrap}.connection-dot{width:8px;height:8px;border-radius:50%;background:#ffe195;box-shadow:0 0 0 3px #ffffff26}.connection.connected .connection-dot{background:#a8f0c8}.connect-button{border:1px solid #ffffff6b;border-radius:10px;padding:8px 11px;background:#ffffff1b;color:white;font-size:11px;font-weight:800}
+    main{max-width:1440px;margin:0 auto;padding:clamp(17px,3vw,32px)}.view[hidden]{display:none}.page-heading{display:flex;align-items:end;justify-content:space-between;gap:18px;margin:2px 0 20px}h1,h2,h3,p{margin-top:0}h1{margin-bottom:6px;font-size:clamp(23px,3vw,30px);letter-spacing:-.045em}.page-heading p{color:var(--muted);margin:0;font-size:14px}.small-count{color:var(--coral-dark);font-size:13px;font-weight:750;padding:8px 12px;background:var(--coral-soft);border-radius:99px;white-space:nowrap}.notice{display:none;margin:0 0 17px;padding:12px 15px;border:1px solid #f0cf8e;border-radius:12px;background:#fff7e8;color:#76541b;font-size:13px;line-height:1.55}.notice.visible{display:block}
+    .order-layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(310px,.9fr);gap:20px;align-items:start}.panel{background:var(--paper);border:1px solid #2a201a0b;border-radius:18px;box-shadow:var(--shadow)}.menu-panel,.cart-panel,.settings-panel{padding:clamp(15px,2vw,22px)}.section-title-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.section-title{margin:0;font-size:17px;font-weight:800;letter-spacing:-.025em}.section-hint{margin:0;color:var(--muted);font-size:12px}.category-tabs{display:flex;gap:8px;padding-bottom:17px;overflow-x:auto;scrollbar-width:none}.category-tabs::-webkit-scrollbar{display:none}.category-tab{border:1px solid var(--line);border-radius:99px;padding:9px 14px;background:white;color:#68635f;font-size:13px;font-weight:750;white-space:nowrap}.category-tab.active{border-color:var(--coral);color:white;background:var(--coral)}
+    .menu-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.menu-card{min-width:0;overflow:hidden;border:1px solid #ece9e6;border-radius:15px;background:white;box-shadow:0 3px 9px #28201b09;transition:transform .16s,box-shadow .16s}.menu-card:hover{transform:translateY(-2px);box-shadow:0 8px 17px #28201b17}.drink-art{height:clamp(90px,11vw,126px);display:grid;place-items:center;position:relative;overflow:hidden;background:var(--drink-bg,#fff5c8)}.drink-art:before,.drink-art:after{content:"";position:absolute;border-radius:50%;background:#ffffff57}.drink-art:before{width:116px;height:116px;right:-30px;top:-41px}.drink-art:after{width:69px;height:69px;left:-19px;bottom:-29px}.drink-emoji{position:relative;z-index:1;font-size:clamp(43px,5vw,58px);filter:drop-shadow(0 6px 5px #47301f24)}.drink-tag{position:absolute;z-index:2;left:9px;top:9px;border-radius:99px;padding:4px 7px;color:#776958;background:#ffffffd1;font-size:9px;font-weight:850;letter-spacing:.04em}.menu-card-body{padding:11px 11px 12px}.menu-card h3{margin:0 0 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;letter-spacing:-.035em}.menu-description{min-height:16px;margin:0 0 11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font-size:11px}.menu-card-foot{display:flex;justify-content:space-between;align-items:center;gap:6px}.price{color:var(--coral-dark);font-size:14px;font-weight:850;white-space:nowrap}.add-button{flex:0 0 auto;min-height:34px;border:0;border-radius:10px;padding:0 10px;background:var(--coral-soft);color:var(--coral-dark);font-size:11px;font-weight:800}.add-button:hover{background:#ffe2dc}
+    .cart-panel{position:sticky;top:18px}.cart-heading{display:flex;align-items:center;justify-content:space-between;padding-bottom:15px;border-bottom:1px solid var(--line)}.cart-heading h2{margin:0;font-size:19px;letter-spacing:-.035em}.cart-count{display:grid;place-items:center;min-width:26px;height:26px;padding:0 7px;border-radius:99px;background:var(--coral-soft);color:var(--coral-dark);font-size:12px;font-weight:850}.cart-items{min-height:210px;max-height:42vh;overflow-y:auto;padding:4px 0}.cart-empty{min-height:202px;display:grid;place-items:center;text-align:center;color:#9a9691;font-size:13px;line-height:1.7}.cart-empty-icon{display:block;margin-bottom:7px;font-size:36px;opacity:.58}.cart-line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:12px 0;border-bottom:1px solid #f1efed}.cart-line-name{margin:0 0 4px;font-size:13px;font-weight:780}.cart-line-sub{color:var(--muted);font-size:11px}.quantity-control{display:flex;align-items:center;gap:6px}.quantity-control button{width:28px;height:28px;border:1px solid var(--line);border-radius:8px;background:white;color:#625e5a;font-size:16px}.quantity-value{min-width:14px;text-align:center;font-size:12px;font-weight:800}.cart-summary{padding-top:14px;border-top:1px solid var(--line)}.summary-row{display:flex;align-items:center;justify-content:space-between;margin:6px 0 14px;color:#77716c;font-size:13px}.summary-row.total{margin-top:13px;color:var(--ink);font-size:16px;font-weight:850}.checkout-button{width:100%;min-height:50px;border:0;border-radius:13px;background:var(--coral);color:white;font-size:16px;font-weight:850;box-shadow:0 5px 12px #ff654d38}.checkout-button:disabled{cursor:not-allowed;background:#c7c3bf;box-shadow:none}.payment-note{margin:10px 0 0;text-align:center;color:#99938e;font-size:11px}
+    .orders-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}.order-card{overflow:hidden;background:white;border:1px solid #eae5e1;border-radius:17px;box-shadow:var(--shadow)}.order-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:17px 18px 13px;border-bottom:1px solid #f1eeeb}.order-number-label{display:block;margin-bottom:2px;color:var(--muted);font-size:11px;font-weight:700}.order-number{color:var(--coral-dark);font-size:29px;font-weight:900;letter-spacing:-.05em;line-height:1}.order-time{padding-top:4px;color:#85807c;font-size:12px;white-space:nowrap}.order-card-body{padding:13px 18px 8px}.order-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 0;font-size:14px}.order-item-name{font-weight:730}.order-item-qty{color:#77716c;font-weight:700;white-space:nowrap}.temperature-chip{display:inline-block;margin-left:5px;border-radius:5px;padding:3px 5px;background:#f4f1ee;color:#716a64;font-size:9px;font-weight:850;vertical-align:1px}.temperature-chip.ice{color:#39758d;background:#e9f6fb}.temperature-chip.hot{color:#bd553b;background:#fff0e7}.order-card-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 18px 16px}.order-total{color:#68625e;font-size:12px}.order-total strong{display:block;margin-top:3px;color:var(--ink);font-size:16px}.complete-button{min-height:40px;border:0;border-radius:10px;padding:0 15px;color:white;background:#35322f;font-size:13px;font-weight:800}.complete-button:hover{background:#171615}.empty-state{grid-column:1/-1;display:grid;place-items:center;min-height:270px;padding:28px;border:1px dashed #d8d2cd;border-radius:18px;color:var(--muted);text-align:center;background:#ffffff9e}.empty-state-icon{display:block;margin-bottom:9px;font-size:40px}.empty-state strong{display:block;margin-bottom:5px;color:#4b4642;font-size:17px}.empty-state p{margin:0;font-size:13px}
+    .settings-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px;align-items:start}.settings-panel h2{margin-bottom:6px;font-size:18px;letter-spacing:-.035em}.panel-description{margin-bottom:17px;color:var(--muted);font-size:12px;line-height:1.6}.price-table{width:100%;border-collapse:collapse}.price-table th{padding:0 0 9px;color:#9a948f;font-size:11px;font-weight:700;text-align:left}.price-table td{padding:9px 0;border-top:1px solid #f0eeeb;font-size:13px}.price-input-wrap{display:flex;align-items:center;justify-content:flex-end;gap:6px}.price-input{width:104px;min-height:38px;padding:0 9px;border:1px solid #e3dfdb;border-radius:9px;text-align:right;font-weight:750}.won{color:#8b8580;font-size:12px}.save-prices,.secondary-button{min-height:42px;margin-top:15px;border:0;border-radius:10px;padding:0 17px;background:var(--coral);color:white;font-size:13px;font-weight:800}.secondary-button{margin:0;background:#f1efed;color:#514b46}.restore-list{display:grid;gap:10px}.restore-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center;border-top:1px solid #f0eeeb;padding-top:11px}.restore-order-number{font-size:13px;font-weight:850}.restore-time{margin-left:7px;color:var(--muted);font-size:11px}.restore-items{grid-column:1;margin:-3px 0 0;color:#726c67;font-size:11px;line-height:1.5}.restore-button{grid-column:2;grid-row:1/span 2;border:1px solid #ded8d3;border-radius:9px;padding:9px 11px;color:#514b46;background:white;font-size:11px;font-weight:800;white-space:nowrap}.history-empty{padding:22px 15px;border-radius:12px;background:#f8f7f5;color:#89837d;font-size:12px;line-height:1.6;text-align:center}.role-box{margin-top:15px;padding:13px;border-radius:12px;background:#f8f7f5;font-size:12px;line-height:1.6}.role-box strong{display:block;margin-bottom:4px}.role-box span{color:#77716b}
+    .toast{position:fixed;z-index:90;bottom:calc(22px + env(safe-area-inset-bottom));left:50%;max-width:min(90vw,460px);transform:translate(-50%,20px);padding:12px 16px;border-radius:12px;background:#302d2a;color:white;box-shadow:0 9px 30px #0003;font-size:13px;font-weight:650;opacity:0;pointer-events:none;transition:.2s;text-align:center}.toast.visible{opacity:1;transform:translate(-50%,0)}.layer{position:fixed;z-index:60;inset:0;display:grid;place-items:center;padding:18px;background:#1e1b19a8;backdrop-filter:blur(3px);overflow:auto}.layer[hidden]{display:none}.dialog{width:min(100%,560px);max-height:calc(100dvh - 36px);overflow:auto;padding:24px;border-radius:20px;background:white;box-shadow:0 20px 80px #0003;animation:pop .16s ease-out}.dialog.compact{width:min(100%,390px)}@keyframes pop{from{opacity:.7;transform:translateY(7px) scale(.98)}to{opacity:1;transform:none}}.dialog-icon{display:grid;place-items:center;width:47px;height:47px;margin-bottom:14px;border-radius:15px;background:var(--coral-soft);font-size:23px}.dialog h2{margin:0 0 7px;font-size:20px;letter-spacing:-.04em}.dialog-copy{margin-bottom:19px;color:#77716c;font-size:13px;line-height:1.65}.role-choices{display:grid;grid-template-columns:1fr 1fr;gap:11px}.role-choice{min-height:125px;border:1px solid #ece7e3;border-radius:14px;padding:15px;background:white;text-align:left}.role-choice:hover{border-color:var(--coral);background:#fffaf8}.role-choice .role-emoji{display:block;margin-bottom:10px;font-size:28px}.role-choice strong{display:block;margin-bottom:4px;font-size:14px}.role-choice small{color:#817a74;font-size:11px;line-height:1.45}.qr-layout{display:grid;grid-template-columns:245px minmax(0,1fr);gap:17px;align-items:center;padding:14px;border-radius:15px;background:#f8f7f5}.qr-box{display:grid;place-items:center;min-height:245px;border-radius:12px;background:white}.qr-box img,.qr-box svg{display:block;width:min(100%,235px);height:auto;image-rendering:pixelated}.qr-code-text{width:100%;height:110px;margin-top:12px;padding:9px;border:1px solid #e5e0dc;border-radius:10px;resize:vertical;font-size:10px;line-height:1.45}.dialog-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.dialog-actions button{min-height:42px;border:0;border-radius:10px;padding:0 14px;font-size:12px;font-weight:800}.primary-action{background:var(--coral);color:white}.muted-action{background:#f1efed;color:#514b46}.pair-input{width:100%;min-height:112px;margin-top:11px;padding:11px;border:1px solid #e5e0dc;border-radius:11px;resize:vertical;font-size:11px;line-height:1.5}.network-note{margin:14px 0 0;padding:11px 12px;border-radius:10px;background:#fff7e8;color:#76541b;font-size:11px;line-height:1.6}.camera-wrap{position:relative;overflow:hidden;margin-top:12px;border-radius:14px;background:#161514}.camera-wrap video{display:block;width:100%;max-height:50vh;object-fit:cover}.camera-guide{margin:9px 0 0;color:#817a74;font-size:11px;line-height:1.5}.confirm-actions{display:flex;gap:9px}.confirm-actions button{flex:1;min-height:44px;border:0;border-radius:11px;font-size:13px;font-weight:800}.cancel-action{color:#655f5a;background:#f3f1ef}.confirm-action{color:white;background:var(--coral)}
+    @media(max-width:900px){.topbar{flex-wrap:wrap;padding:10px 15px;gap:8px 12px}.brand{flex:1}.top-actions{order:2}.main-tabs{order:3;width:100%;justify-content:stretch}.main-tab{flex:1;padding:10px 7px}main{padding:18px 15px}.order-layout{grid-template-columns:1fr}.cart-panel{position:static}.cart-items{min-height:130px;max-height:30vh}.cart-empty{min-height:128px}.settings-layout{grid-template-columns:1fr}}
+    @media(max-width:580px){.brand-mark{width:36px;height:36px;border-radius:12px;font-size:20px}.brand-name{font-size:17px}.connection{font-size:10px}.connect-button{padding:7px 8px;font-size:10px}.page-heading{align-items:flex-start}.page-heading p{max-width:245px;font-size:12px}.menu-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.menu-card-body{padding:9px}.menu-card h3{font-size:12px}.menu-description{font-size:10px}.price{font-size:12px}.add-button{min-height:31px;padding:0 7px;font-size:10px}.drink-art{height:94px}.orders-grid{grid-template-columns:1fr}.settings-panel{padding:16px}.role-choices{grid-template-columns:1fr}.role-choice{min-height:95px}.qr-layout{grid-template-columns:1fr}.qr-box{min-height:235px}.qr-box img,.qr-box svg{width:min(72vw,235px)}}
+  </style>
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="/?view=order" aria-label="마실 카페 주문 화면">
-      <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 36 36" fill="none"><path d="M9 12h17v12.2A5.8 5.8 0 0 1 20.2 30h-5.4A5.8 5.8 0 0 1 9 24.2V12Z" fill="currentColor"/><path d="M26 15h2.2a3.8 3.8 0 1 1 0 7.6H26" stroke="currentColor" stroke-width="2.5"/><path d="M13 8.5c1.2-1.3-.4-2.2.8-3.5M19 8.5c1.2-1.3-.4-2.2.8-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      </span>
-      <span class="brand-copy"><strong>마실 카페</strong><small>배움이 머무는 한 잔</small></span>
-    </a>
-
-    <nav class="mode-switch" aria-label="화면 선택">
-      <a class="mode-link" id="orderModeLink" href="/?view=order"><span class="mode-icon">＋</span> 주문하기</a>
-      <a class="mode-link" id="kitchenModeLink" href="/?view=kitchen"><span class="mode-icon">▤</span> 조리 현황</a>
+    <div class="brand"><div class="brand-mark" aria-hidden="true">☕</div><div><div class="brand-name">Easy Café</div><span class="brand-sub">교육용 실습 키오스크</span></div></div>
+    <nav class="main-tabs" aria-label="화면 선택">
+      <button type="button" class="main-tab active" data-view="order">주문하기</button>
+      <button type="button" class="main-tab" data-view="orders">주문 현황</button>
+      <button type="button" class="main-tab" data-view="settings">설정</button>
     </nav>
-
-    <div class="topbar-right">
-      <span class="connection-pill" id="connectionPill"><i></i><span>연결 확인 중</span></span>
-      <button class="icon-button settings-button" id="settingsButton" type="button" aria-label="설정 및 완료 주문" title="설정 및 완료 주문">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.7a3.3 3.3 0 1 0 0 6.6 3.3 3.3 0 0 0 0-6.6Z"/><path d="m19.2 13.8 1.1.9-1.7 3-1.4-.5a7.7 7.7 0 0 1-1.5.9l-.3 1.5h-3.5l-.3-1.5a7.7 7.7 0 0 1-1.5-.9l-1.4.5-1.7-3 1.1-.9a7.6 7.6 0 0 1 0-1.8l-1.1-.9 1.7-3 1.4.5a7.7 7.7 0 0 1 1.5-.9l.3-1.5h3.5l.3 1.5a7.7 7.7 0 0 1 1.5.9l1.4-.5 1.7 3-1.1.9a7.6 7.6 0 0 1 0 1.8Z"/></svg>
-      </button>
-    </div>
+    <div class="top-actions"><div id="connection" class="connection"><span class="connection-dot"></span><span id="connectionText">연결 필요</span></div><button type="button" id="connectButton" class="connect-button">기기 연결</button></div>
   </header>
-
   <main>
-    <section class="order-view" id="orderView">
-      <div class="page-heading order-heading">
-        <div>
-          <p class="eyebrow"><span class="eyebrow-dot"></span> 오늘의 실습 카페</p>
-          <h1>무엇을 드릴까요<span class="heading-period">?</span></h1>
-          <p class="heading-description">메뉴와 온도를 고르고, 장바구니에 담아주세요.</p>
-        </div>
-        <div class="service-note"><span class="note-icon">✳</span><span>주문이 접수되면<br><strong>조리 화면에 바로 전달돼요</strong></span></div>
-      </div>
-
+    <div id="offlineNotice" class="notice visible" role="status">두 태블릿을 같은 Wi-Fi에 연결하고, 기기 연결 버튼에서 QR 코드로 한 번 연결해 주세요.</div>
+    <section id="view-order" class="view" aria-labelledby="orderTitle">
+      <div class="page-heading"><div><h1 id="orderTitle">메뉴를 골라주세요</h1><p>메뉴를 담고 결제하기를 누르면 주문이 접수됩니다.</p></div><div class="small-count">실습용 · 결제 단계 생략</div></div>
       <div class="order-layout">
-        <section class="menu-section" aria-labelledby="menuTitle">
-          <div class="section-heading">
-            <div><span class="section-kicker">MENU</span><h2 id="menuTitle">오늘의 메뉴</h2></div>
-            <span class="menu-count" id="menuCount">메뉴 불러오는 중</span>
-          </div>
-          <div class="menu-grid" id="menuGrid" aria-live="polite"></div>
+        <section class="panel menu-panel" aria-label="메뉴"><div class="section-title-row"><h2 class="section-title">오늘의 메뉴</h2><p class="section-hint">커피는 HOT 또는 ICE를 선택해 주세요</p></div>
+          <div class="category-tabs" role="group" aria-label="메뉴 분류"><button class="category-tab active" data-category="all" type="button">전체 메뉴</button><button class="category-tab" data-category="HOT" type="button">커피 HOT</button><button class="category-tab" data-category="ICE" type="button">커피 ICE</button><button class="category-tab" data-category="ade" type="button">에이드</button></div>
+          <div id="menuGrid" class="menu-grid"></div>
         </section>
-
-        <aside class="cart-panel" aria-labelledby="cartTitle">
-          <div class="cart-heading">
-            <div><span class="section-kicker">YOUR ORDER</span><h2 id="cartTitle">주문 내역</h2></div>
-            <span class="cart-count" id="cartCount">0</span>
-          </div>
-          <div class="cart-items" id="cartItems"></div>
-          <div class="cart-empty" id="cartEmpty">
-            <span class="empty-cup" aria-hidden="true">☕</span>
-            <strong>아직 담긴 메뉴가 없어요</strong>
-            <span>마음에 드는 메뉴를 골라보세요.</span>
-          </div>
-          <div class="cart-bottom">
-            <div class="cart-total"><span>총 주문 금액</span><strong id="cartTotal">₩0</strong></div>
-            <button class="submit-order" id="submitOrderButton" type="button" disabled>
-              <span>주문하기</span><span id="submitAmount">₩0</span>
-            </button>
-            <p class="cart-footnote"><span>●</span> 주문 후 조리가 시작됩니다</p>
-          </div>
+        <aside class="panel cart-panel" aria-label="선택한 상품"><div class="cart-heading"><h2>선택한 상품</h2><span id="cartCount" class="cart-count">0</span></div><div id="cartItems" class="cart-items"></div>
+          <div class="cart-summary"><div class="summary-row"><span>상품 수량</span><strong id="cartQuantity">0개</strong></div><div class="summary-row total"><span>총 금액</span><strong id="cartTotal">0원</strong></div><button id="checkoutButton" class="checkout-button" type="button" disabled>결제하기</button><p class="payment-note">실습 화면입니다 · 실제 결제는 진행되지 않습니다</p></div>
         </aside>
       </div>
-      <div class="order-success" id="orderSuccess" role="status" aria-live="polite" hidden>
-        <span class="success-check">✓</span>
-        <div><strong>주문이 접수됐어요!</strong><span id="successDetails">주문 번호를 확인해 주세요.</span></div>
-        <button class="dismiss-success" id="dismissSuccess" type="button" aria-label="주문 접수 안내 닫기">×</button>
-      </div>
     </section>
-
-    <section class="kitchen-view" id="kitchenView" hidden>
-      <div class="page-heading kitchen-heading">
-        <div>
-          <p class="eyebrow"><span class="eyebrow-dot"></span> BARISTA STATION</p>
-          <h1>조리 현황<span class="heading-period">.</span></h1>
-          <p class="heading-description">접수된 주문을 확인하고, 준비가 끝나면 완료를 눌러주세요.</p>
-        </div>
-        <div class="queue-summary">
-          <span class="queue-pulse"></span>
-          <div><strong id="waitingCount">0</strong><span>대기 주문</span></div>
-        </div>
+    <section id="view-orders" class="view" aria-labelledby="ordersTitle" hidden>
+      <div class="page-heading"><div><h1 id="ordersTitle">주문 현황</h1><p>들어온 주문을 확인하고 준비가 끝나면 완료 체크를 눌러주세요.</p></div><div id="activeOrderCount" class="small-count">진행 중 0건</div></div>
+      <div id="ordersGrid" class="orders-grid" aria-live="polite"></div>
+    </section>
+    <section id="view-settings" class="view" aria-labelledby="settingsTitle" hidden>
+      <div class="page-heading"><div><h1 id="settingsTitle">설정</h1><p>메뉴 금액을 바꾸거나 완료한 주문을 다시 복구할 수 있습니다.</p></div></div>
+      <div class="settings-layout">
+        <section class="panel settings-panel"><h2>키오스크 금액 설정</h2><p class="panel-description">저장하면 이후 주문부터 새 금액이 적용됩니다.</p><form id="priceForm"><table class="price-table"><thead><tr><th>메뉴</th><th style="text-align:right">가격</th></tr></thead><tbody id="priceRows"></tbody></table><button class="save-prices" type="submit">가격 저장</button></form><div class="role-box"><strong id="roleLabel">기기 역할</strong><span>두 태블릿은 같은 Wi-Fi에서 QR 코드로 직접 연결됩니다. 페이지를 다시 열면 다시 연결해 주세요.</span><div style="margin-top:10px"><button class="secondary-button" type="button" data-change-role>기기 역할 바꾸기</button></div></div></section>
+        <section class="panel settings-panel"><h2>완료된 주문 되돌리기</h2><p class="panel-description">실수로 완료한 주문을 주문 현황에 다시 올릴 수 있습니다.</p><div id="restoreList" class="restore-list"></div></section>
       </div>
-
-      <div class="kitchen-toolbar">
-        <div class="toolbar-title"><h2>주문 대기열</h2><span class="live-label"><i></i> 실시간</span></div>
-        <span class="today-label" id="todayLabel"></span>
-      </div>
-      <div class="order-board" id="orderBoard" aria-live="polite"></div>
     </section>
   </main>
 
-  <footer class="site-footer"><span>마실 카페</span><span>함께 만들고, 함께 배우는 시간</span><span>EDU CAFÉ · PRACTICE MODE</span></footer>
+  <div id="pairLayer" class="layer" hidden><section id="pairDialog" class="dialog" role="dialog" aria-modal="true" aria-labelledby="pairTitle"></section></div>
+  <div id="confirmLayer" class="layer" hidden><section id="confirmDialog" class="dialog compact" role="dialog" aria-modal="true" aria-labelledby="confirmTitle"></section></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="qrcode.js"></script>
+  <script src="jsQR.js"></script>
+  <script>
+    const MENUS=[
+      {id:'americano',name:'아메리카노',emoji:'☕',tag:'COFFEE',description:'깔끔하고 깊은 커피',coffee:true,bg:'#f7e5d4'},
+      {id:'cafeLatte',name:'카페라떼',emoji:'🥛',tag:'COFFEE',description:'부드러운 우유와 에스프레소',coffee:true,bg:'#f3e4d0'},
+      {id:'vanillaLatte',name:'바닐라 라떼',emoji:'🍦',tag:'COFFEE',description:'달콤한 바닐라 향',coffee:true,bg:'#fff0ca'},
+      {id:'lemonade',name:'레몬에이드',emoji:'🍋',tag:'ADE',description:'상큼한 레몬 톡톡',coffee:false,bg:'#fff1a9'},
+      {id:'greenGrapeAde',name:'청포도 에이드',emoji:'🍇',tag:'ADE',description:'청포도 향 가득한 에이드',coffee:false,bg:'#e4f4dc'},
+    ];
+    const DEFAULT_PRICES={americano:3000,cafeLatte:4000,vanillaLatte:4500,lemonade:4000,greenGrapeAde:4500};
+    const ROLE_KEY='easyCafeRole_v2',STATE_KEY='easyCafeState_v2';
+    let deviceRole=readStorage(ROLE_KEY);
+    let appState=loadSavedState();
+    let cart=new Map(),category='all',currentView=deviceRole==='kitchen'?'orders':'order';
+    let peerConnection=null,dataChannel=null,connected=false,scanStream=null,scanFrame=0,toastTimer=null,confirmResolve=null,activeLocalSignal='';
+    const money=(amount)=>`${new Intl.NumberFormat('ko-KR').format(amount||0)}원`;
+    const escapeHtml=(value)=>String(value).replace(/[&<>"']/g,(ch)=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+    const menuById=(id)=>MENUS.find((menu)=>menu.id===id);
+    const cartKey=(id,temp)=>`${id}:${temp||''}`;
+    const cartEntries=()=>[...cart.entries()].map(([key,quantity])=>{const [menuId,temperature]=key.split(':');return{menu:menuById(menuId),menuId,temperature:temperature||null,quantity}});
+    const orderLabel=(number)=>`#${String(number).padStart(3,'0')}`;
+    const formatTime=(value)=>new Intl.DateTimeFormat('ko-KR',{hour:'2-digit',minute:'2-digit'}).format(new Date(value));
+    function readStorage(key){try{return localStorage.getItem(key)}catch{return null}}
+    function writeStorage(key,value){try{localStorage.setItem(key,value);return true}catch{return false}}
+    function loadSavedState(){try{const saved=JSON.parse(readStorage(STATE_KEY)||'{}');return{orders:Array.isArray(saved.orders)?saved.orders:[],completed:Array.isArray(saved.completed)?saved.completed:[],prices:{...DEFAULT_PRICES,...(saved.prices||{})},nextOrderNumber:Number.isInteger(saved.nextOrderNumber)?saved.nextOrderNumber:1}}catch{return{orders:[],completed:[],prices:{...DEFAULT_PRICES},nextOrderNumber:1}}}
+    function persistState(){if(deviceRole==='order'&&!writeStorage(STATE_KEY,JSON.stringify(appState)))showToast('브라우저 저장공간을 사용할 수 없습니다. 페이지를 닫으면 주문 기록이 남지 않을 수 있어요.')}
+    function id(){return crypto.randomUUID?crypto.randomUUID():`${Date.now()}-${Math.random().toString(16).slice(2)}`}
+    function toast(message){const node=document.getElementById('toast');node.textContent=message;node.classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>node.classList.remove('visible'),2800)}
 
-  <dialog class="confirm-dialog" id="completeDialog" aria-labelledby="completeTitle">
-    <div class="dialog-symbol">✓</div>
-    <p class="dialog-eyebrow">ORDER COMPLETION</p>
-    <h2 id="completeTitle">정말 완료되었나요?</h2>
-    <p class="dialog-copy">음료를 손님께 전달한 뒤 완료 처리해 주세요.<br>완료하면 대기 목록에서 사라집니다.</p>
-    <div class="dialog-order" id="dialogOrderSummary"></div>
-    <div class="dialog-actions">
-      <button class="button-secondary" id="cancelComplete" type="button">아직이에요</button>
-      <button class="button-primary" id="confirmComplete" type="button">네, 완료했어요</button>
-    </div>
-  </dialog>
+    function updateConnection(){const node=document.getElementById('connection');const text=document.getElementById('connectionText');node.classList.toggle('connected',connected);text.textContent=connected?'두 기기 연결됨':deviceRole?`연결 대기 · ${deviceRole==='order'?'주문기기':'조리기기'}`:'기기 역할 선택';document.getElementById('offlineNotice').classList.toggle('visible',!connected);document.getElementById('checkoutButton').disabled=!connected||deviceRole!=='order'||cart.size===0;}
+    function renderCurrentView(){if(currentView==='order'){renderMenu();renderCart()}if(currentView==='orders')renderOrders();if(currentView==='settings')renderSettings();updateConnection()}
+    function setView(view){currentView=view;document.querySelectorAll('.main-tab').forEach((button)=>button.classList.toggle('active',button.dataset.view===view));document.querySelectorAll('.view').forEach((section)=>section.hidden=section.id!==`view-${view}`);renderCurrentView()}
+    function renderMenu(){const menus=MENUS.filter((menu)=>category==='ade'?!menu.coffee:(category==='HOT'||category==='ICE')?menu.coffee:true);document.getElementById('menuGrid').innerHTML=menus.map((menu)=>{const price=appState.prices[menu.id]??DEFAULT_PRICES[menu.id];const action=category==='HOT'?'HOT 담기':category==='ICE'?'ICE 담기':'담기';const count=[...cart.entries()].filter(([key])=>key.startsWith(menu.id+':')).reduce((sum,[,n])=>sum+n,0);return`<article class="menu-card"><div class="drink-art" style="--drink-bg:${menu.bg}"><span class="drink-tag">${menu.tag}</span><span class="drink-emoji" aria-hidden="true">${menu.emoji}</span></div><div class="menu-card-body"><h3>${menu.name}</h3><p class="menu-description">${menu.description}</p><div class="menu-card-foot"><span class="price">${money(price)}</span><button class="add-button" type="button" data-add-menu="${menu.id}">${action}${count?` · ${count}`:''}</button></div></div></article>`}).join('')}
+    function renderCart(){const entries=cartEntries(),count=entries.reduce((sum,item)=>sum+item.quantity,0),total=entries.reduce((sum,item)=>sum+(appState.prices[item.menuId]??DEFAULT_PRICES[item.menuId])*item.quantity,0);document.getElementById('cartCount').textContent=count;document.getElementById('cartQuantity').textContent=`${count}개`;document.getElementById('cartTotal').textContent=money(total);document.getElementById('checkoutButton').disabled=!connected||deviceRole!=='order'||count===0;const box=document.getElementById('cartItems');if(!entries.length){box.innerHTML='<div class="cart-empty"><div><span class="cart-empty-icon">🧾</span>아직 담은 메뉴가 없어요.<br>메뉴 카드를 눌러 주문을 담아주세요.</div></div>';return}box.innerHTML=entries.map((entry)=>`<div class="cart-line"><div><p class="cart-line-name">${entry.menu.name}${entry.temperature?` <span class="temperature-chip ${entry.temperature.toLowerCase()}">${entry.temperature}</span>`:''}</p><span class="cart-line-sub">${money(appState.prices[entry.menuId]??DEFAULT_PRICES[entry.menuId])} · ${money((appState.prices[entry.menuId]??DEFAULT_PRICES[entry.menuId])*entry.quantity)}</span></div><div class="quantity-control"><button type="button" data-cart-minus="${entry.menuId}:${entry.temperature||''}" aria-label="수량 줄이기">−</button><span class="quantity-value">${entry.quantity}</span><button type="button" data-cart-plus="${entry.menuId}:${entry.temperature||''}" aria-label="수량 늘리기">+</button></div></div>`).join('')}
+    function itemRows(items){return items.map((item)=>`<div class="order-item"><span class="order-item-name">${escapeHtml(item.name)}${item.temperature?` <span class="temperature-chip ${item.temperature.toLowerCase()}">${item.temperature}</span>`:''}</span><span class="order-item-qty">${item.quantity}개</span></div>`).join('')}
+    function renderOrders(){const orders=[...(appState.orders||[])].sort((a,b)=>a.orderNumber-b.orderNumber);document.getElementById('activeOrderCount').textContent=`진행 중 ${orders.length}건`;const grid=document.getElementById('ordersGrid');if(!orders.length){grid.innerHTML=`<div class="empty-state"><div><span class="empty-state-icon">☕</span><strong>${connected?'새 주문을 기다리는 중이에요':'두 기기를 연결해 주세요'}</strong><p>${connected?'손님이 주문하면 이 화면에 표시됩니다.':'주문기기에서 주문기기·조리기기를 선택한 뒤 QR 연결을 완료하세요.'}</p></div></div>`;return}grid.innerHTML=orders.map((order)=>`<article class="order-card"><div class="order-card-top"><div><span class="order-number-label">주문 번호</span><strong class="order-number">${orderLabel(order.orderNumber)}</strong></div><time class="order-time">${formatTime(order.createdAt)} 접수</time></div><div class="order-card-body">${itemRows(order.items)}</div><div class="order-card-bottom"><div class="order-total">주문 금액<strong>${money(order.total)}</strong></div><button class="complete-button" type="button" data-complete-order="${order.id}">완료 체크</button></div></article>`).join('')}
+    function renderSettings(){document.getElementById('priceRows').innerHTML=MENUS.map((menu)=>`<tr><td>${menu.name}</td><td><div class="price-input-wrap"><input class="price-input" type="number" name="${menu.id}" min="0" max="99999" step="100" value="${appState.prices[menu.id]??DEFAULT_PRICES[menu.id]}" inputmode="numeric" aria-label="${menu.name} 가격"><span class="won">원</span></div></td></tr>`).join('');document.getElementById('roleLabel').textContent=`현재 기기: ${deviceRole==='order'?'1번 손님 주문 태블릿':'2번 조리 실습 태블릿'}`;const list=document.getElementById('restoreList'),history=appState.completed||[];if(!history.length){list.innerHTML='<div class="history-empty">완료 처리된 주문이 아직 없습니다.<br>완료한 주문은 여기에 남아 언제든 복구할 수 있어요.</div>';return}list.innerHTML=history.slice(0,30).map((order)=>{const summary=order.items.map((item)=>`${escapeHtml(item.name)}${item.temperature?' '+item.temperature:''} ${item.quantity}개`).join(' · ');return`<div class="restore-row"><div><span class="restore-order-number">${orderLabel(order.orderNumber)}</span><span class="restore-time">${formatTime(order.completedAt||order.createdAt)} 완료</span></div><button class="restore-button" type="button" data-restore-order="${order.id}">주문 복구</button><p class="restore-items">${summary}</p></div>`}).join('')}
 
-  <dialog class="settings-dialog" id="settingsDialog" aria-labelledby="settingsTitle">
-    <div class="settings-header">
-      <div><p class="dialog-eyebrow">SETTINGS</p><h2 id="settingsTitle">설정 및 완료 주문</h2></div>
-      <button class="icon-button close-settings" id="closeSettings" type="button" aria-label="설정 닫기">×</button>
-    </div>
-    <div class="settings-intro"><span>↶</span><p><strong>완료 주문 복구</strong><br>실수로 완료 처리한 주문을 대기 목록으로 되돌릴 수 있어요.</p></div>
-    <div class="completed-heading"><h3>완료 주문</h3><span class="completed-count" id="completedCount">0건</span></div>
-    <div class="completed-list" id="completedList"></div>
-    <div class="settings-footer"><span class="connection-dot"></span> 같은 네트워크에 연결된 태블릿과 주문이 동기화됩니다.</div>
-  </dialog>
+    function showPair(html){stopScanner();document.getElementById('pairDialog').innerHTML=html;document.getElementById('pairLayer').hidden=false}
+    function hidePair(){stopScanner();document.getElementById('pairLayer').hidden=true}
+    function showRoleChooser(){showPair(`<div class="dialog-icon">☕</div><h2 id="pairTitle">어느 태블릿으로 사용할까요?</h2><p class="dialog-copy">같은 앱 파일을 두 태블릿에서 열고 기기 역할을 하나씩 선택해 주세요. 연결은 같은 Wi-Fi 안에서 직접 이루어집니다.</p><div class="role-choices"><button class="role-choice" type="button" data-role-choice="order"><span class="role-emoji">🛍️</span><strong>1번 · 손님 주문</strong><small>메뉴 주문을 받고 주문 번호를 발급합니다.</small></button><button class="role-choice" type="button" data-role-choice="kitchen"><span class="role-emoji">👩‍🍳</span><strong>2번 · 주문 확인</strong><small>주문을 확인하고 조리 완료를 처리합니다.</small></button></div><p class="network-note">한 태블릿은 손님 주문, 다른 태블릿은 조리 실습 역할을 선택한 뒤 QR 코드를 서로 읽히면 됩니다.</p>`)}
+    function showPairStart(){if(deviceRole==='order')showPair(`<div class="dialog-icon">🛍️</div><h2 id="pairTitle">주문 태블릿 연결</h2><p class="dialog-copy">조리 태블릿의 화면에서 이 기기가 만든 QR을 스캔하면 주문과 조리 화면이 연결됩니다.</p><div class="dialog-actions"><button class="primary-action" type="button" data-start-offer>연결 QR 만들기</button><button class="muted-action" type="button" data-close-pair>나중에</button></div><p class="network-note">두 태블릿은 같은 Wi-Fi에 연결되어 있어야 합니다. 페이지를 다시 열면 다시 연결해 주세요.</p>`);else if(deviceRole==='kitchen')showKitchenJoinPanel();else showRoleChooser()}
+    function showKitchenJoinPanel(){showPair(`<div class="dialog-icon">👩‍🍳</div><h2 id="pairTitle">주문 태블릿과 연결</h2><p class="dialog-copy">주문 태블릿에 표시된 QR 코드를 읽어주세요. 카메라로 스캔하거나 QR 내용을 붙여넣을 수 있습니다.</p><div class="dialog-actions"><button class="primary-action" type="button" data-camera-scan>카메라로 QR 스캔</button></div><div class="pair-input-wrap"><textarea id="pairInput" class="pair-input" placeholder="주문 태블릿의 QR을 스캔해 복사한 내용을 붙여넣으세요"></textarea><div class="dialog-actions"><button class="primary-action" type="button" data-submit-code>연결하기</button><button class="muted-action" type="button" data-close-pair>나중에</button></div></div><p class="network-note">같은 Wi-Fi에 연결되어야 합니다. 학교 Wi-Fi에서 기기 간 통신을 막아 둔 경우 연결되지 않을 수 있습니다.</p>`)}
+    function showQrPanel(title,description,signal,scanLabel){activeLocalSignal=signal;let qrMarkup='';try{const qr=qrcode(0,'L');qr.addData(signal);qr.make();qrMarkup=qr.createSvgTag({cellSize:4,margin:4,scalable:true,title:'기기 연결 QR 코드'})}catch(error){qrMarkup=`<div style="padding:12px;color:#a33;font-size:12px">QR 생성 오류: ${escapeHtml(error.message||error)}</div>`}showPair(`<div class="dialog-icon">🔗</div><h2 id="pairTitle">${title}</h2><p class="dialog-copy">${description}</p><div class="qr-layout"><div id="qrBox" class="qr-box">${qrMarkup}</div><div><strong style="font-size:13px">QR 코드 스캔</strong><p class="camera-guide">상대 태블릿에서 카메라로 이 QR을 읽거나, 아래 연결 내용을 복사해 전달하세요.</p></div></div><textarea id="signalText" class="qr-code-text" readonly>${escapeHtml(signal)}</textarea><div class="dialog-actions"><button class="primary-action" type="button" data-camera-scan>${scanLabel}</button><button class="muted-action" type="button" data-copy-code>연결 내용 복사</button><button class="muted-action" type="button" data-close-pair>닫기</button></div><div class="pair-input-wrap"><textarea id="pairInput" class="pair-input" placeholder="상대 QR 내용을 복사해 붙여넣어도 됩니다"></textarea><div class="dialog-actions"><button class="primary-action" type="button" data-submit-code>붙여넣은 코드 연결</button></div></div>`)}
+    function signalText(type,sdp){return JSON.stringify({app:'easy-cafe-pair',version:1,type,sdp})}
+    function parseSignal(raw){let data;try{data=JSON.parse(raw.trim())}catch{throw new Error('연결 내용을 읽지 못했습니다. QR 전체를 다시 스캔해 주세요.')}if(data.app!=='easy-cafe-pair'||data.version!==1||!['offer','answer'].includes(data.type)||typeof data.sdp!=='string')throw new Error('다른 앱의 QR이거나 올바른 연결 QR이 아닙니다.');return data}
+    function waitForIce(pc){if(pc.iceGatheringState==='complete')return Promise.resolve();return new Promise((resolve)=>{let done=false;const finish=()=>{if(done)return;done=true;pc.removeEventListener('icegatheringstatechange',check);resolve()};const check=()=>{if(pc.iceGatheringState==='complete')finish()};pc.addEventListener('icegatheringstatechange',check);setTimeout(finish,16000)})}
+    function setConnectionState(value){connected=value;updateConnection();renderCurrentView()}
+    function attachChannel(channel){dataChannel=channel;channel.onopen=()=>{setConnectionState(true);if(deviceRole==='order')sendSnapshot();else toast('주문 태블릿과 연결됐어요')};channel.onclose=()=>{setConnectionState(false);toast('기기 연결이 끊어졌어요')};channel.onerror=()=>setConnectionState(false);channel.onmessage=(event)=>handleMessage(event.data)}
+    function makePeer(offerer){if(peerConnection){try{peerConnection.close()}catch{}}const pc=new RTCPeerConnection({iceServers:[]});peerConnection=pc;pc.addEventListener('connectionstatechange',()=>{if(pc.connectionState==='failed'||pc.connectionState==='disconnected'||pc.connectionState==='closed')setConnectionState(false)});pc.addEventListener('datachannel',(event)=>attachChannel(event.channel));if(offerer)attachChannel(pc.createDataChannel('easy-cafe-orders',{ordered:true}));return pc}
+    async function startOffer(){if(!window.RTCPeerConnection){toast('현재 화면을 연 앱이 WebRTC를 지원하지 않습니다. GitHub Pages 주소를 Safari 또는 Chrome에서 열어 주세요.');return}if(!window.qrcode){toast('QR 파일을 찾을 수 없습니다. index.html과 qrcode.js를 같은 폴더에 두거나 GitHub Pages 주소를 열어 주세요.');return}try{const pc=makePeer(true);const offer=await pc.createOffer();await pc.setLocalDescription(offer);await waitForIce(pc);const signal=signalText('offer',pc.localDescription.sdp);showQrPanel('조리 태블릿에서 스캔해 주세요','2번 조리 태블릿에서 카메라로 이 코드를 스캔한 뒤, 조리 태블릿에 표시되는 답변 QR을 이 화면에서 다시 읽으면 연결됩니다.',signal,'답변 QR 스캔')}catch(error){toast(`연결 QR을 만들지 못했어요: ${error.message}`)}}
+    async function processSignal(raw){try{const signal=parseSignal(raw);if(deviceRole==='kitchen'){if(signal.type!=='offer')throw new Error('주문 태블릿의 연결 QR을 스캔해 주세요.');const pc=makePeer(false);await pc.setRemoteDescription({type:'offer',sdp:signal.sdp});const answer=await pc.createAnswer();await pc.setLocalDescription(answer);await waitForIce(pc);showQrPanel('주문 태블릿에서 답변 QR을 스캔해 주세요','조리 태블릿의 연결 QR을 만들었습니다. 이 QR을 1번 주문 태블릿에서 스캔하면 연결됩니다.',signalText('answer',pc.localDescription.sdp),'주문 QR 다시 스캔');return}if(deviceRole==='order'){if(signal.type!=='answer')throw new Error('조리 태블릿의 답변 QR을 스캔해 주세요.');if(!peerConnection)throw new Error('먼저 연결 QR을 만들어 주세요.');await peerConnection.setRemoteDescription({type:'answer',sdp:signal.sdp});hidePair();toast('연결 중입니다. 잠시 기다려 주세요.');return}throw new Error('먼저 기기 역할을 선택해 주세요.')}catch(error){if(deviceRole==='kitchen')showKitchenJoinPanel();else if(activeLocalSignal)showQrPanel('조리 태블릿 답변 QR을 입력해 주세요','QR을 스캔하거나 연결 내용을 붙여넣어 주세요.',activeLocalSignal,'답변 QR 다시 스캔');toast(error.message||'연결 QR을 처리하지 못했습니다.')}}
+    async function startCamera(){if(!navigator.mediaDevices?.getUserMedia||!window.jsQR){toast('카메라 스캔을 사용할 수 없습니다. QR 내용을 복사해 붙여넣어 주세요.');return}showPair(`<div class="dialog-icon">📷</div><h2 id="pairTitle">연결 QR 스캔</h2><p class="dialog-copy">상대 태블릿 화면의 QR을 카메라 안에 맞춰주세요.</p><div class="camera-wrap"><video id="scanVideo" playsinline autoplay muted></video></div><p class="camera-guide">카메라 권한을 허용해 주세요. 인식에 실패하면 이전 화면에서 연결 내용을 붙여넣을 수 있습니다.</p><div class="dialog-actions"><button class="muted-action" type="button" data-camera-cancel>취소</button></div>`);try{scanStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});const video=document.getElementById('scanVideo');video.srcObject=scanStream;await video.play();const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d',{willReadFrequently:true});const scan=()=>{if(!scanStream)return;if(video.readyState>=2&&video.videoWidth){const scale=Math.min(1,720/video.videoWidth);canvas.width=Math.floor(video.videoWidth*scale);canvas.height=Math.floor(video.videoHeight*scale);ctx.drawImage(video,0,0,canvas.width,canvas.height);const image=ctx.getImageData(0,0,canvas.width,canvas.height);const code=jsQR(image.data,image.width,image.height,{inversionAttempts:'attemptBoth'});if(code?.data){stopScanner();processSignal(code.data);return}}scanFrame=requestAnimationFrame(scan)};scanFrame=requestAnimationFrame(scan)}catch(error){stopScanner();if(deviceRole==='kitchen')showKitchenJoinPanel();else if(activeLocalSignal)showQrPanel('조리 태블릿 답변 QR을 입력해 주세요','카메라 권한이 없어도 연결 내용을 붙여넣어 연결할 수 있습니다.',activeLocalSignal,'답변 QR 다시 스캔');toast(`카메라를 열지 못했어요. 연결 내용을 붙여넣어 주세요. ${error.message||''}`)}}
+    function stopScanner(){if(scanFrame)cancelAnimationFrame(scanFrame);scanFrame=0;if(scanStream){scanStream.getTracks().forEach((track)=>track.stop());scanStream=null}}
+    async function copyCode(){const field=document.getElementById('signalText');if(!field)return;field.focus();field.select();try{await navigator.clipboard.writeText(field.value);toast('연결 내용을 복사했어요')}catch{try{document.execCommand('copy');toast('연결 내용을 복사했어요')}catch{toast('내용을 길게 눌러 복사해 주세요')}}}
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="/app.js" defer></script>
+    function sendSnapshot(){if(deviceRole==='order'&&dataChannel?.readyState==='open')dataChannel.send(JSON.stringify({kind:'snapshot',state:appState}))}
+    function sendCommand(command,payload){if(deviceRole==='order'){applyCommand(command,payload);return true}if(dataChannel?.readyState!=='open'){toast('먼저 주문 태블릿과 연결해 주세요.');return false}dataChannel.send(JSON.stringify({kind:'command',command,payload}));return true}
+    function handleMessage(raw){let message;try{message=JSON.parse(raw)}catch{return}if(message.kind==='snapshot'&&deviceRole==='kitchen'){appState=message.state;renderCurrentView();return}if(message.kind==='command'&&deviceRole==='order'){applyCommand(message.command,message.payload)}}
+    function applyCommand(command,payload){if(command==='complete'){const index=appState.orders.findIndex((order)=>order.id===payload.id);if(index<0)return;const [order]=appState.orders.splice(index,1);appState.completed.unshift({...order,completedAt:new Date().toISOString()});appState.completed=appState.completed.slice(0,250)}else if(command==='restore'){const index=appState.completed.findIndex((order)=>order.id===payload.id);if(index<0)return;const [order]=appState.completed.splice(index,1);const restored={...order,restoredAt:new Date().toISOString()};delete restored.completedAt;appState.orders.push(restored);appState.orders.sort((a,b)=>a.orderNumber-b.orderNumber)}else if(command==='prices'){const prices={};for(const menu of MENUS){const value=Number(payload[menu.id]);if(!Number.isInteger(value)||value<0||value>99999){toast('가격 범위를 확인해 주세요.');return}prices[menu.id]=value}appState.prices=prices}else return;persistState();renderCurrentView();if(deviceRole==='order')sendSnapshot()}
+    function showConfirm(title,message,confirmText='네, 완료했어요'){const layer=document.getElementById('confirmLayer');document.getElementById('confirmDialog').innerHTML=`<div class="dialog-icon">❓</div><h2 id="confirmTitle">${title}</h2><p class="dialog-copy">${message}</p><div class="confirm-actions"><button class="cancel-action" type="button" data-confirm-no>다시 확인</button><button class="confirm-action" type="button" data-confirm-yes>${confirmText}</button></div>`;layer.hidden=false;return new Promise((resolve)=>{confirmResolve=resolve})}
+    function closeConfirm(result){document.getElementById('confirmLayer').hidden=true;if(confirmResolve){confirmResolve(result);confirmResolve=null}}
+    function showReceipt(order){const layer=document.getElementById('confirmLayer');document.getElementById('confirmDialog').innerHTML=`<div class="dialog-icon">🎉</div><h2 id="confirmTitle">주문이 접수됐어요!</h2><p class="dialog-copy">주문 번호 <strong style="color:var(--coral-dark);font-size:22px">${orderLabel(order.orderNumber)}</strong><br>조리 화면으로 주문을 보냈습니다.</p><div class="confirm-actions"><button class="confirm-action" type="button" data-confirm-close>확인</button></div>`;layer.hidden=false}
+
+    document.addEventListener('click',async(event)=>{
+      const view=event.target.closest('[data-view]');if(view)return setView(view.dataset.view);
+      const cat=event.target.closest('[data-category]');if(cat){category=cat.dataset.category;document.querySelectorAll('.category-tab').forEach((button)=>button.classList.toggle('active',button===cat));renderMenu();return}
+      const role=event.target.closest('[data-role-choice]');if(role){deviceRole=role.dataset.roleChoice;writeStorage(ROLE_KEY,deviceRole);currentView=deviceRole==='order'?'order':'orders';setView(currentView);showPairStart();return}
+      if(event.target.closest('#connectButton')){if(connected)return toast('이미 두 태블릿이 연결되어 있어요.');return showPairStart()}
+      if(event.target.matches('[data-close-pair]'))return hidePair();
+      if(event.target.matches('[data-start-offer]'))return startOffer();
+      if(event.target.matches('[data-camera-scan]'))return startCamera();
+      if(event.target.matches('[data-camera-cancel]')){if(deviceRole==='kitchen')return showKitchenJoinPanel();if(activeLocalSignal)return showQrPanel('조리 태블릿 답변 QR을 입력해 주세요','QR을 스캔하거나 연결 내용을 붙여넣어 주세요.',activeLocalSignal,'답변 QR 다시 스캔');return showPairStart()}
+      if(event.target.matches('[data-copy-code]'))return copyCode();
+      if(event.target.matches('[data-submit-code]')){const input=document.getElementById('pairInput');return processSignal(input?.value||'')}
+      if(event.target.matches('[data-change-role]')){if(peerConnection){peerConnection.close();peerConnection=null}dataChannel=null;connected=false;deviceRole=null;try{localStorage.removeItem(ROLE_KEY)}catch{}updateConnection();showRoleChooser();return}
+      const add=event.target.closest('[data-add-menu]');if(add){const menu=menuById(add.dataset.addMenu);if(!menu)return;if(menu.coffee&&category==='all')return showTempPicker(menu);addToCart(menu.id,menu.coffee?category:null);return}
+      const tempChoice=event.target.closest('[data-temp-choice]');if(tempChoice){const id=tempChoice.closest('[data-menu-id]')?.dataset.menuId;if(id)addToCart(id,tempChoice.dataset.tempChoice);document.getElementById('confirmLayer').hidden=true;return}
+      const minus=event.target.closest('[data-cart-minus]');if(minus){const key=minus.dataset.cartMinus,n=cart.get(key)||0;if(n<=1)cart.delete(key);else cart.set(key,n-1);renderMenu();renderCart();return}
+      const plus=event.target.closest('[data-cart-plus]');if(plus){const key=plus.dataset.cartPlus;cart.set(key,Math.min(99,(cart.get(key)||0)+1));renderMenu();renderCart();return}
+      if(event.target.matches('[data-confirm-no]'))return closeConfirm(false);
+      if(event.target.matches('[data-confirm-yes]'))return closeConfirm(true);
+      if(event.target.matches('[data-confirm-close]')){document.getElementById('confirmLayer').hidden=true;return}
+      const complete=event.target.closest('[data-complete-order]');if(complete){const order=appState.orders.find((item)=>item.id===complete.dataset.completeOrder);if(!order)return;const yes=await showConfirm('정말 완료되었나요?',`${orderLabel(order.orderNumber)} 주문을 완료 처리하면 현황에서 사라집니다. 설정에서 다시 복구할 수 있어요.`);if(yes)sendCommand('complete',{id:order.id});return}
+      const restore=event.target.closest('[data-restore-order]');if(restore){const order=appState.completed.find((item)=>item.id===restore.dataset.restoreOrder);if(!order)return;const yes=await showConfirm('주문을 복구할까요?',`${orderLabel(order.orderNumber)} 주문이 주문 현황에 다시 표시됩니다.`,'주문 복구');if(yes)sendCommand('restore',{id:order.id});return}
+    });
+    document.getElementById('pairLayer').addEventListener('click',(event)=>{if(event.target.id==='pairLayer')hidePair()});
+    document.getElementById('confirmLayer').addEventListener('click',(event)=>{if(event.target.id==='confirmLayer')closeConfirm(false)});
+    document.addEventListener('keydown',(event)=>{if(event.key==='Escape'){if(!document.getElementById('pairLayer').hidden)hidePair();if(!document.getElementById('confirmLayer').hidden)closeConfirm(false)}});
+
+    function showTempPicker(menu){const layer=document.getElementById('confirmLayer');document.getElementById('confirmDialog').dataset.menuId=menu.id;document.getElementById('confirmDialog').innerHTML=`<div class="dialog-icon">☕</div><h2 id="confirmTitle">${menu.name}</h2><p class="dialog-copy">원하는 온도를 선택해 주세요.</p><div class="role-choices"><button class="role-choice" type="button" data-temp-choice="HOT"><span class="role-emoji">🔥</span><strong>HOT</strong><small>따뜻하게</small></button><button class="role-choice" type="button" data-temp-choice="ICE"><span class="role-emoji">🧊</span><strong>ICE</strong><small>시원하게</small></button></div><div class="dialog-actions"><button class="muted-action" type="button" data-confirm-close>취소</button></div>`;layer.hidden=false}
+    function addToCart(menuId,temp=null){const key=cartKey(menuId,temp);cart.set(key,Math.min(99,(cart.get(key)||0)+1));renderMenu();renderCart();toast(`${menuById(menuId).name}${temp?' '+temp:''} 담았어요`)}
+    document.getElementById('checkoutButton').addEventListener('click',()=>{if(!connected||deviceRole!=='order'||!cart.size)return;const items=cartEntries().map((entry)=>({menuId:entry.menuId,name:entry.menu.name,temperature:entry.temperature,quantity:entry.quantity,unitPrice:appState.prices[entry.menuId]??DEFAULT_PRICES[entry.menuId]}));const order={id:id(),orderNumber:appState.nextOrderNumber++,items,total:items.reduce((sum,item)=>sum+item.unitPrice*item.quantity,0),createdAt:new Date().toISOString()};appState.orders.push(order);persistState();sendSnapshot();cart.clear();renderCurrentView();showReceipt(order)});
+    document.getElementById('priceForm').addEventListener('submit',(event)=>{event.preventDefault();if(!connected)return toast('먼저 두 태블릿을 연결해 주세요.');const form=new FormData(event.currentTarget),prices=Object.fromEntries(MENUS.map((menu)=>[menu.id,Number(form.get(menu.id))]));if(Object.values(prices).some((value)=>!Number.isInteger(value)||value<0||value>99999))return toast('가격은 0원부터 99,999원까지 입력할 수 있어요.');sendCommand('prices',prices);toast('메뉴 가격을 저장했어요')});
+    document.querySelectorAll('.category-tab').forEach((button)=>button.classList.toggle('active',button.dataset.category===category));
+    renderCurrentView();
+    if(deviceRole)showPairStart();else showRoleChooser();
+  </script>
 </body>
 </html>
+
