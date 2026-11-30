@@ -1,0 +1,6 @@
+node_modules/
+orders.json
+orders.json.tmp
+.env
+.DS_Store
+Thumbs.db
